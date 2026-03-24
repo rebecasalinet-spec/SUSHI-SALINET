@@ -1,0 +1,282 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salinet - Comida Japonesa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Poppins',sans-serif; background:#fff; color:#333; }
+
+    header { background:linear-gradient(90deg,#b30000,#800000); color:#fff; padding:30px; text-align:center; }
+    header h1 { margin:0; font-size:40px; }
+
+    .top-bar {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 30px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.05);
+      position:sticky; top:0; z-index:10;
+    }
+
+    .cart {
+      background:#b30000; color:#fff; padding:10px 15px; border-radius:10px; cursor:pointer;
+    }
+
+    .container {
+      padding:40px; display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:25px;
+    }
+
+    .card {
+      background:#fff; border-radius:20px; overflow:hidden;
+      box-shadow:0 6px 20px rgba(0,0,0,0.1);
+      transition:.3s;
+    }
+
+    .card:hover { transform:translateY(-6px); }
+
+    .card img { width:100%; height:200px; object-fit:cover; }
+
+    .card-content { padding:15px; text-align:center; }
+
+    .price { color:#b30000; font-weight:bold; font-size:18px; }
+
+    button {
+      margin-top:10px; padding:10px 15px; border:none;
+      background:#b30000; color:#fff; border-radius:8px; cursor:pointer;
+    }
+
+    .whatsapp {
+      position:fixed; bottom:20px; right:20px;
+      background:#25D366; color:#fff; padding:15px 18px;
+      border-radius:50px; font-weight:bold; text-decoration:none;
+      box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    footer { text-align:center; padding:20px; color:#777; }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <strong>Salinet</strong>
+  <div class="cart" onclick="verCarrinho()">Carrinho (<span id="qtd">0</span>)</div>
+</div>
+
+<header>
+  <h1>Comida Japonesa Premium</h1>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=800">
+    <div class="card-content">
+      <h3>Sushi Variado</h3>
+      <p class="price">29.90</p>
+      <button onclick="add('Sushi Variado',29.90)">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?q=80&w=800">
+    <div class="card-content">
+      <h3>Temaki Salmão</h3>
+      <p class="price">19.90</p>
+      <button onclick="add('Temaki',19.90)">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?q=80&w=800">
+    <div class="card-content">
+      <h3>Sashimi</h3>
+      <p class="price">34.90</p>
+      <button onclick="add('Sashimi',34.90)">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1607301405390-d831c242f59b?q=80&w=800">
+    <div class="card-content">
+      <h3>Hot Roll</h3>
+      <p class="price">24.90</p>
+      <button onclick="add('Hot Roll',24.90)">Adicionar</button>
+    </div>
+  </div>
+
+</div>
+
+<a class="whatsapp" id="zap" target="_blank">Pedir no WhatsApp</a>
+
+<footer>© 2026 Salinet</footer>
+
+<script>
+let carrinho = [];
+
+function add(nome, preco){
+  carrinho.push({nome, preco});
+  document.getElementById('qtd').innerText = carrinho.length;
+}
+
+function verCarrinho(){
+  let total = carrinho.reduce((s,i)=>s+i.preco,0);
+  alert(carrinho.map(i=>i.nome).join('\n') + '\nTotal: R$ '+total.toFixed(2));
+}
+
+// WhatsApp
+const numero = '5541999999999';
+
+document.getElementById('zap').onclick = () => {
+  if(carrinho.length===0){ alert('Carrinho vazio'); return; }
+
+  let msg = 'Pedido:%0A' + carrinho.map(i=>'- '+i.nome).join('%0A');
+  let total = carrinho.reduce((s,i)=>s+i.preco,0);
+  msg += '%0ATotal: R$ '+total.toFixed(2);
+
+  window.open(`https://wa.me/${numero}?text=${msg}`,'_blank');
+}
+</script>
+
+</body>
+</html>
+
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salinet - Comida Japonesa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Poppins',sans-serif; background:#fff; color:#333; }
+
+    header { background:linear-gradient(90deg,#b30000,#800000); color:#fff; padding:30px; text-align:center; }
+    header h1 { margin:0; font-size:40px; }
+
+    .top-bar {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 30px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.05);
+      position:sticky; top:0; z-index:10;
+    }
+
+    .cart {
+      background:#b30000; color:#fff; padding:10px 15px; border-radius:10px; cursor:pointer;
+    }
+
+    .container {
+      padding:40px; display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:25px;
+    }
+
+    .card {
+      background:#fff; border-radius:20px; overflow:hidden;
+      box-shadow:0 6px 20px rgba(0,0,0,0.1);
+      transition:.3s;
+    }
+
+    .card:hover { transform:translateY(-6px); }
+
+    .card img { width:100%; height:200px; object-fit:cover; }
+
+    .card-content { padding:15px; text-align:center; }
+
+    .price { color:#b30000; font-weight:bold; font-size:18px; }
+
+    button {
+      margin-top:10px; padding:10px 15px; border:none;
+      background:#b30000; color:#fff; border-radius:8px; cursor:pointer;
+    }
+
+    .whatsapp {
+      position:fixed; bottom:20px; right:20px;
+      background:#25D366; color:#fff; padding:15px 18px;
+      border-radius:50px; font-weight:bold; text-decoration:none;
+      box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    footer { text-align:center; padding:20px; color:#777; }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <strong>Salinet</strong>
+  <div class="cart" onclick="verCarrinho()">Carrinho (<span id="qtd">0</span>)</div>
+</div>
+
+<header>
+  <h1>Comida Japonesa Premium</h1>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=800">
+    <div class="card-content">
+      <h3>Sushi Variado</h3>
+      <p class="price">29.90</p>
+      <button onclick="add('Sushi Variado',29.90)">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?q=80&w=800">
+    <div class="card-content">
+      <h3>Temaki Salmão</h3>
+      <p class="price">19.90</p>
+      <button onclick="add('Temaki',19.90)">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?q=80&w=800">
+    <div class="card-content">
+      <h3>Sashimi</h3>
+      <p class="price">34.90</p>
+      <button onclick="add('Sashimi',34.90)">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1607301405390-d831c242f59b?q=80&w=800">
+    <div class="card-content">
+      <h3>Hot Roll</h3>
+      <p class="price">24.90</p>
+      <button onclick="add('Hot Roll',24.90)">Adicionar</button>
+    </div>
+  </div>
+
+</div>
+
+<a class="whatsapp" id="zap" target="_blank">Pedir no WhatsApp</a>
+
+<footer>© 2026 Salinet</footer>
+
+<script>
+let carrinho = [];
+
+function add(nome, preco){
+  carrinho.push({nome, preco});
+  document.getElementById('qtd').innerText = carrinho.length;
+}
+
+function verCarrinho(){
+  let total = carrinho.reduce((s,i)=>s+i.preco,0);
+  alert(carrinho.map(i=>i.nome).join('\n') + '\nTotal: R$ '+total.toFixed(2));
+}
+
+// WhatsApp
+const numero = '5541999999999';
+
+document.getElementById('zap').onclick = () => {
+  if(carrinho.length===0){ alert('Carrinho vazio'); return; }
+
+  let msg = 'Pedido:%0A' + carrinho.map(i=>'- '+i.nome).join('%0A');
+  let total = carrinho.reduce((s,i)=>s+i.preco,0);
+  msg += '%0ATotal: R$ '+total.toFixed(2);
+
+  window.open(`https://wa.me/${numero}?text=${msg}`,'_blank');
+}
+</script>
+
+</body>
+</html>
